@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}
+
+{% block title %}Create your account here{% endblock %}
+
+{% block content %}
+    <h1> Get yourself Registered Here </h1>
+    <p>Welcome to you kindly create your account here to proceed to use the full functionalities of the app</p>
+    <form class="form-with-validation" acion="/users/register/" method="post">
+        {{ form }}
+        {% csrf_token %}
+        <button class="form-submit">Submit</button>
+    </form>
+{% endblock %}
+
+
+
+
+
+        {% comment %} cross side request forgery ensures that all request is been submitted from our site and not from something pretending to be our site {% endcomment %}

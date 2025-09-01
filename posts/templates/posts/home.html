@@ -1,0 +1,10 @@
+{% extends 'layout.html' %}
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+    <h1>Home Page</h1>
+    <p>Welcome to the home page</p>
+    <p>Click here to proceed to the about page <a href="{% url 'posts:about' %}">About_Us</a></p>
+{% endblock %}

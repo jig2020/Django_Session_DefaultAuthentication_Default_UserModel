@@ -1,0 +1,18 @@
+{% extends 'layout.html' %}
+
+{% block title %}Login to your account here{% endblock %}
+
+{% block content %}
+    <h1> Get yourself Registered Here </h1>
+    <p>Welcome to you kindly create your account here to proceed to use the full functionalities of the app</p>
+    <form class="form-with-validation" acion="/users/login/" method="post">
+
+        {{ form }}
+        {% csrf_token %}
+        {% if request.GET.next %}  
+            <input type="hidden" name="next" value="{{ request.GET.next }}" />  
+        {% endif %}    
+        <button class="form-submit">Submit</button>
+    </form>
+{% endblock %}
+

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %} 
+        Django App
+        {% endblock %}
+    </title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/main.js' defer %}"></script>
+</head>
+<body>
+    <nav>
+        <a href="/">
+            <span role="img" aria-label="Home" title="Home">🏠</span></a> |
+
+        <a href="/about/">
+            <span role="img" aria-label="about" title="About_Us">ℹ️</span></a> |
+
+        <a href="{% url 'posts:list' %}">
+            <span role="img" aria-label="list" title= "list of Post">📃</span></a> |
+
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'posts:new-posts' %}"> 
+                <span role="img" aria-label="New Post" title= "New Post">🆕</span></a> |
+
+            <form class="logout" action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button class="logout-button" aria-label="User logout" title="User Logout">👋</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}"> 
+                <span role="img" aria-label="login" title= "Login Page">🔐</span></a> |
+
+            <a href="{% url 'register' %}">
+                <span role="img" aria-label="Register" title= "Registration Page">🚀</span></a> 
+        {% endif %}
+
+        {% comment %} read about path converters using slug  or other field {% endcomment %}
+    </nav>
+    <main>
+        {% block content %} 
+        <!-- Your content goes here -->
+        {% endblock %}
+    </main>
+    
+</body>
+</html>
